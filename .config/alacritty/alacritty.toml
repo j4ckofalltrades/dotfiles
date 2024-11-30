@@ -1,0 +1,12 @@
+[general]
+import = ["~/.config/alacritty/themes/themes/solarized_dark.toml"]
+
+[font]
+size = 12
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+
+[terminal.shell]
+program = "/usr/bin/bash"
+args = ["-l"]

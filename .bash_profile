@@ -7,35 +7,23 @@ PLATFORM="$(uname -s)"
 [[ -s "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 [[ -s "$HOME/.bash_functions" ]] && source "$HOME/.bash_functions"
 [[ -d "$HOME/.local/bin" ]] && PATH="$HOME/.local/bin:$PATH"
+
+export XDG_CONFIG_HOME="$HOME/.config"
+
 if [[ "$PLATFORM" = "Darwin" ]]; then
   [[ -f "opt/homebrew/bin/brew" ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+  [[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && source "$(brew --prefix)/etc/profile.d/bash_completion.sh"
 fi
 
-if [[ -f "$HOME/.dircolors/dircolors" ]]; then
-  [[ "$PLATFORM" = "Linux" ]] && eval $(dircolors "$HOME/.dircolors/dircolors")
-fi
 export TERM="xterm-256color"
-
-[[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh"
-
-# git branch in terminal win title
 [[ -f "$HOME/.local/bin/branch-win-title.sh" ]] && source "$HOME/.local/bin/branch-win-title.sh"
-
-
-POWERLINE_BASE_DIR="$(python3 -m site --user-site)/powerline"
-export POWERLINE_BASE_DIR
-
-$(powerline-daemon -q)
-POWERLINE_BASH_CONTINUATION=1
-POWERLINE_BASH_SELECT=1
-source "$POWERLINE_BASE_DIR/bindings/bash/powerline.sh"
+[[ -f "$HOME/.promptline" ]] && source "$HOME/.promptline"
 
 if [[ -d "$HOME/.pyenv" ]]; then
   export PYENV_ROOT="$HOME/.pyenv"
   PATH="$PYENV_ROOT/bin:$PATH"
   eval "$(pyenv init -)"
 fi
-
 
 if [[ -d "$HOME/.sdkman" ]]; then
   export SDKMAN_DIR="$HOME/.sdkman"
@@ -53,7 +41,6 @@ if [[ -d "$HOME/.nvm" ]]; then
   [[ -f "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
   [[ -f "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
 fi
-
 
 [[ -d "$HOME/.go" ]] && PATH="$HOME/.go/bin:$PATH"
 
@@ -85,7 +72,10 @@ export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
 [[ "$PLATFORM" = "Darwin" ]] && export BASH_SILENCE_DEPRECATION_WARNING=1
 
+[[ -f ~/.fzf.bash ]] && source "$HOME/.fzf.bash"
 eval "$(zoxide init bash)"
 eval "$(thefuck --alias)"
+
+export GPG_TTY=$(tty)
 
 export PATH

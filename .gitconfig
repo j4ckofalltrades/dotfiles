@@ -1,6 +1,7 @@
 [user]
   name = Jordan Duabe
   email = me@jduabe.dev
+  signingKey = A8C6DD14ECFC45C04F06535149CC7B953A9FA12D
 
 [init]
   defaultBranch = main
@@ -81,3 +82,5 @@
 
 [push]
   autoSetupRemote = true
+[gpg]
+	program = gpg2
