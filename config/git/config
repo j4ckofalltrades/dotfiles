@@ -1,0 +1,151 @@
+[user]
+	name = Jordan Duabe
+	email = me@jduabe.dev
+
+[init]
+	defaultBranch = main
+
+[help]
+	autocorrect = prompt
+
+[branch]
+	sort = -committerdate
+
+[core]
+	excludesfile = ~/.config/git/ignore
+	editor = vim
+	pager = delta
+
+[log]
+	date = format:%a %Y-%m-%d %H:%M %z
+
+[merge]
+	conflictstyle = zdiff3
+	tool = meld
+
+[delta]
+	features = side-by-side unobtrusive-line-numbers decorations
+	whitespace-error-style = 22 reverse
+	syntax-theme = Solarized (dark)
+	plus-style = "syntax #003800"
+	minus-style = "syntax #3f0001"
+	navigate = true
+
+[delta "unobtrusive-line-numbers"]
+	line-numbers = true
+	line-numbers-minus-style = "#444444"
+	line-numbers-zero-style = "#444444"
+	line-numbers-plus-style = "#444444"
+	line-numbers-left-format = "{nm:>4}┊"
+	line-numbers-right-format = "{np:>4}│"
+	line-numbers-left-style = blue
+	line-numbers-right-style = blue
+
+[delta "decorations"]
+	commit-decoration-style = bold yellow box ul
+	file-style = bold yellow ul
+	file-decoration-style = none
+	hunk-header-decoration-style = yellow box
+
+[pull]
+	rebase = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+
+[commit]
+	gpgSign = true
+	verbose = true
+
+[tag]
+	gpgSign = true
+
+[rerere]
+	enabled = true
+	autoUpdate = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[advice]
+	submoduleMergeConflict = false
+	mergeConflict = false
+	skippedCherryPicks = false
+	detachedHead = false
+
+[alias]
+	abs = absorb
+	br = branch
+	cl = clean
+	clf = clean --force
+	cldf = clean -d --force
+	cm = commit
+	cma = commit --amend
+	cman = commit --amend --no-edit
+	cme = commit --allow-empty
+	cmf = !sh -c 'git commit --fixup=$1' -
+	cmm = !sh -c 'git commit --message=$1' -
+	di = diff
+	dis = diff --staged
+	lol = log --oneline
+	los = log --stat
+	lold = lol origin/HEAD..HEAD
+	ps = push
+	psf = push --force-with-lease
+	psfn = push --force-with-lease --no-verify
+	psn = push --no-verify
+	rb = rebase
+	rba = rebase --abort
+	rbc = rebase --continue
+	rbi = rebase --interactive
+	rbs = rebase --skip
+	rs = restore
+	rss = restore --staged
+	rst = reset
+	rsth = !sh -c 'git reset --hard=HEAD^$1' -
+	st = status --short
+	sub = submodule
+	suba = submodule add
+	subi = submodule init
+	subu = submodule update
+	subr = submodule update --init --recursive
+	sh = stash
+	shp = stash pop
+	shl = stash list
+	sw = switch
+	swc = switch --create
+	swd = switch --detach
+	tr = trim
+	trdm = trim --delete='merged:origin'
+
+[lfs]
+	concurrenttransfers = 3
+
+[lfs "customtransfer.xet"]
+	path = git-xet
+	args = transfer
+	concurrent = true
+
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f

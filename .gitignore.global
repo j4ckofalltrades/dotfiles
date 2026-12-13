@@ -1,9 +1,0 @@
-*~
-
-.DS_Store
-*.orig
-*.swp
-
-.idea/
-*.iml
-.vscode/

@@ -1,0 +1,58 @@
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_RUNTIME_DIR="/run/user/$UID"
+
+export HISTFILE="$XDG_STATE_HOME/bash/history"
+export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
+export GNUPGHOME="$XDG_DATA_HOME/gnupg"
+
+export GVIMINIT='let $MYGVIMRC="$XDG_CONFIG_HOME/vim/gvimrc" | source $MYGVIMRC'
+export VIMINIT='let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
+
+export PYTHONSTARTUP="$HOME/python/pythonrc"
+
+if [[ "$OSTYPE" == darwin* ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+
+    export BASH_COMPLETION_COMPAT_DIR="$HOMEBREW_PREFIX/etc/bash_completion.d"
+    [ -r "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh" ] && . "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
+
+    export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
+fi
+
+export EDITOR=vim
+set -o vi
+
+. "$XDG_CONFIG_HOME/vite-plus/env"
+. "$XDG_DATA_HOME/../bin/env"
+
+export FZF_CTRL_R_OPTS="--reverse"
+
+eval "$(starship init bash)"
+eval "$(zoxide init bash)"
+eval "$(fzf --bash)"
+eval "$(mise activate bash)"
+eval "$(uv --generate-shell-completion bash)"
+eval "$(uvx --generate-shell-completion bash)"
+
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+
+export GPG_TTY=$(tty)
+
+alias c="clear"
+alias cat="bat"
+alias catp="bat --plain --paging never"
+alias fzf="fzf --preview 'bat -n --color=always --style=numbers --line-range=:500 {}'"
+alias ls="eza --icons auto"
+alias ll="ls -la"
+alias tree="ls --tree"
+alias treep="ls --tree --icons=never"
