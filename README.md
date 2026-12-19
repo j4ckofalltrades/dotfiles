@@ -7,10 +7,11 @@ Configuration files for vim, tmux, bash, git, and other command-line utilities.
 Create symlinks using `stow`.
 
 ```bash
-stow --dotfiles -t "$HOME" home   # dot-profile -> ~/.profile
+stow --dotfiles --target="$HOME" home
+stow --dotfiles --target="$HOME/.config" config
 ```
 
-Use the same flag when restowing (`-R`) or unstowing (`-D`).
+Use the same flag when restowing (`-R, --restow`) or unstowing (`-D, --delete`).
 
 On macOS, switch to the `GNU` versions:
 
