@@ -52,6 +52,8 @@ eval "$(fzf --bash)"
 eval "$(mise activate bash)"
 eval "$(uv --generate-shell-completion bash)"
 eval "$(uvx --generate-shell-completion bash)"
+source <(kubectl completion bash)
+complete -o default -F __start_kubectl k
 
 export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 case ":$PATH:" in
@@ -59,11 +61,14 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+
 alias adb='HOME="$XDG_DATA_HOME"/android adb'
 alias c="clear"
 alias cat="bat"
 alias catp="bat --plain --paging never"
 alias fzf="fzf --preview 'bat -n --color=always --style=numbers --line-range=:500 {}'"
+alias k="kubectl"
 alias ls="eza --icons auto"
 alias ll="ls -la"
 alias tree="ls --tree"
